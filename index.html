@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>German Mastery | Learn German with Confidence</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind via CDN for demonstration, in real project use PostCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Framer Motion via ESM (simulated) -->
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #F8FAFC; transition: background 0.3s, color 0.3s; }
+    .font-poppins { font-family: 'Poppins', sans-serif; }
+    .bg-primary { background-color: #0A3D91; }
+    .bg-secondary { background-color: #E30613; }
+    .text-primary { color: #0A3D91; }
+    .text-secondary { color: #E30613; }
+    .border-secondary { border-color: #E30613; }
+    .accent-gold { color: #FFD700; }
+    .bg-accent { background-color: #FFD700; }
+    .hover\:bg-primary-dark:hover { background-color: #082d6b; }
+    .shadow-premium { box-shadow: 0 20px 40px -12px rgba(10,61,145,0.2); }
+    /* Dark mode overrides */
+    .dark { background: #0b1120; color: #e2e8f0; }
+    .dark .bg-white { background: #1e293b; }
+    .dark .bg-gray-50 { background: #1e293b; }
+    .dark .text-gray-700 { color: #cbd5e1; }
+    .dark .text-gray-600 { color: #94a3b8; }
+    .dark .border-gray-200 { border-color: #334155; }
+    .dark .shadow-premium { box-shadow: 0 20px 40px -12px rgba(0,0,0,0.6); }
+    .dark .bg-primary { background: #1e3a8a; }
+    /* smooth scroll */
+    html { scroll-behavior: smooth; }
+    /* back-to-top */
+    .back-to-top { transition: all 0.2s; }
+  </style>
+</head>
+<body class="antialiased">
+
+<!-- ===== HEADER ===== -->
+<header id="header" class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200 dark:bg-slate-900/90 dark:border-gray-700 transition-colors">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16 md:h-20">
+    <!-- Logo -->
+    <div class="flex items-center space-x-2">
+      <span class="text-2xl font-poppins font-extrabold text-primary dark:text-white">German<span class="text-secondary">Mastery</span></span>
+    </div>
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-gray-700 dark:text-gray-300">
+      <a href="#" class="hover:text-secondary transition">Home</a>
+      <a href="#about" class="hover:text-secondary transition">About</a>
+      <a href="#courses" class="hover:text-secondary transition">Courses</a>
+      <a href="#contact" class="hover:text-secondary transition">Contact</a>
+      <a href="#terms" class="hover:text-secondary transition">Terms</a>
+    </nav>
+    <!-- Right CTA + Dark toggle -->
+    <div class="flex items-center space-x-3">
+      <button id="darkToggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition" aria-label="Toggle dark mode">
+        <svg class="w-5 h-5 text-gray-700 dark:text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+      </button>
+      <button id="popupTrigger" class="bg-secondary hover:bg-red-700 text-white text-sm font-semibold px-4 py-2 rounded-full shadow-lg transition flex items-center gap-1">
+        🎁 2 FREE DEMO CLASSES
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== POPUP FORM (hidden by default) ===== -->
+<div id="popupOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[999] flex items-center justify-center hidden transition-opacity">
+  <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full mx-4 p-6 shadow-2xl transform transition-all scale-95" id="popupCard">
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-xl font-poppins font-bold text-primary dark:text-white">🎁 Claim Your 2 FREE Demo Classes</h3>
+      <button id="popupClose" class="text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
+    </div>
+    <form id="popupForm" action="https://api.web3forms.com/submit" method="POST" class="space-y-3">
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+      <input type="hidden" name="redirect" value="/thank-you" />
+      <input type="text" name="name" placeholder="Full Name" required class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-slate-700" />
+      <input type="email" name="email" placeholder="Email Address" required class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-slate-700" />
+      <input type="tel" name="phone" placeholder="Phone Number" required class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-slate-700" />
+      <select name="level" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-slate-700">
+        <option value="">Current Level</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option>
+      </select>
+      <input type="text" name="preferred_timing" placeholder="Preferred Timing" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-slate-700" />
+      <textarea name="message" rows="2" placeholder="Message (optional)" class="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-slate-700"></textarea>
+      <button type="submit" class="w-full bg-secondary hover:bg-red-700 text-white font-bold py-3 rounded-xl transition">Book My Free Demo</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="relative overflow-hidden bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-800 dark:to-slate-900 pt-16 pb-24 px-4">
+  <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12">
+    <div class="flex-1 space-y-6">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-poppins font-extrabold text-primary dark:text-white leading-tight">
+        Learn German <br/><span class="text-secondary">with Confidence</span>
+      </h1>
+      <p class="text-lg text-gray-700 dark:text-gray-300 max-w-lg">Join live online German classes from A1 to C2. Expert trainers, Goethe exam preparation, flexible timings, and interactive lessons.</p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#courses" class="bg-primary hover:bg-primary-dark text-white px-8 py-3 rounded-full font-semibold shadow-lg transition">Start Learning</a>
+        <button id="heroPopupTrigger" class="bg-white dark:bg-slate-700 text-primary dark:text-white border-2 border-primary dark:border-white px-8 py-3 rounded-full font-semibold shadow-lg hover:bg-gray-50 transition">📘 Book 2 Free Demo Classes</button>
+      </div>
+    </div>
+    <div class="flex-1 flex justify-center">
+      <div class="w-64 h-64 md:w-80 md:h-80 bg-gradient-to-r from-primary to-secondary rounded-full opacity-20 animate-pulse"></div>
+      <!-- placeholder illustration -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="py-20 px-4 bg-white dark:bg-slate-800" id="about">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="text-3xl font-poppins font-bold text-center text-primary dark:text-white mb-12">Why Choose <span class="text-secondary">German Mastery</span></h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      {['Certified German Trainers', 'Goethe Exam Preparation', 'Interactive Live Classes', 'Small Batch Size', 'Flexible Timings', 'Affordable Fees', 'Lifetime Study Material', 'Placement Guidance'].map((item, i) => (
+        <div key={i} class="bg-gray-50 dark:bg-slate-700 p-5 rounded-2xl shadow-sm hover:shadow-md transition border border-gray-100 dark:border-gray-600">
+          <div class="text-4xl mb-2">✅</div>
+          <p class="font-medium text-gray-800 dark:text-gray-100 text-sm">{item}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ===== COURSES ===== -->
+<section class="py-20 px-4 bg-gray-50 dark:bg-slate-900" id="courses">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="text-3xl font-poppins font-bold text-center text-primary dark:text-white mb-12">Our <span class="text-secondary">Courses</span></h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {['A1 Beginner', 'A2 Elementary', 'B1 Intermediate', 'B2 Upper Intermediate', 'C1 Advanced', 'C2 Proficiency'].map((name, idx) => (
+        <div key={idx} class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-premium border border-gray-100 dark:border-gray-700 hover:scale-[1.02] transition">
+          <h3 class="text-xl font-bold text-primary dark:text-white">{name}</h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Duration: 8-12 weeks</p>
+          <ul class="mt-3 space-y-1 text-sm text-gray-600 dark:text-gray-300">
+            <li>✔ Live sessions</li><li>✔ Goethe aligned</li><li>✔ Small batches</li>
+          </ul>
+          <p class="mt-3 font-bold text-lg text-secondary">€ 299</p>
+          <button class="mt-4 w-full bg-primary hover:bg-primary-dark text-white py-2 rounded-full transition">Enroll Now</button>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ===== LEARNING PROCESS ===== -->
+<section class="py-20 px-4 bg-white dark:bg-slate-800">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="text-3xl font-poppins font-bold text-center text-primary dark:text-white mb-12">Your Learning <span class="text-secondary">Process</span></h2>
+    <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+      {['Register', 'Attend 2 Free Demos', 'Join Batch', 'Speak German Confidently'].map((step, i) => (
+        <div key={i} class="flex flex-col items-center text-center">
+          <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold shadow-lg">{i+1}</div>
+          <p class="mt-3 font-semibold text-gray-700 dark:text-gray-200">{step}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="py-20 px-4 bg-gray-50 dark:bg-slate-900">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="text-3xl font-poppins font-bold text-center text-primary dark:text-white mb-8">What Our Students <span class="text-secondary">Say</span></h2>
+    <div class="flex overflow-x-auto space-x-6 pb-4 snap-x">
+      {[['Anna M.', '⭐ 5.0', 'Amazing teachers! I passed Goethe B1 with distinction.'], ['Tom S.', '⭐ 5.0', 'Flexible schedule and very supportive mentors.'], ['Lena K.', '⭐ 5.0', 'Best German institute online. Highly recommend!']].map((t, i) => (
+        <div key={i} class="min-w-[280px] bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-premium snap-center">
+          <p class="font-bold">{t[0]}</p><p class="text-yellow-500">{t[1]}</p><p class="text-gray-600 dark:text-gray-300 text-sm mt-2">{t[2]}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATISTICS ===== -->
+<section class="py-16 px-4 bg-primary text-white">
+  <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+    <div><div class="text-4xl font-bold">5000+</div><div>Students</div></div>
+    <div><div class="text-4xl font-bold">98%</div><div>Success Rate</div></div>
+    <div><div class="text-4xl font-bold">10+</div><div>Years Experience</div></div>
+    <div><div class="text-4xl font-bold">50+</div><div>Corporate Clients</div></div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="py-20 px-4 bg-white dark:bg-slate-800">
+  <div class="max-w-3xl mx-auto">
+    <h2 class="text-3xl font-poppins font-bold text-center text-primary dark:text-white mb-8">Frequently Asked <span class="text-secondary">Questions</span></h2>
+    <div class="space-y-4">
+      {['How long does A1 take?', 'Is Goethe preparation included?', 'Do you provide certificates?', 'Online or Offline?', 'Batch timings?'].map((q, i) => (
+        <details key={i} class="border border-gray-200 dark:border-gray-700 rounded-xl p-4 bg-gray-50 dark:bg-slate-700">
+          <summary class="font-semibold cursor-pointer text-gray-800 dark:text-gray-100">{q}</summary>
+          <p class="mt-2 text-gray-600 dark:text-gray-300">We provide detailed answers and flexible options tailored to your needs.</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT CTA ===== -->
+<section class="py-16 px-4 bg-secondary text-white text-center">
+  <h2 class="text-3xl font-poppins font-bold">Book Your FREE Demo Today</h2>
+  <button id="ctaPopupTrigger" class="mt-4 bg-white text-secondary px-10 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 transition">Claim Now</button>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="bg-primary text-white py-10 px-4">
+  <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+    <div><span class="font-poppins font-bold text-xl">GermanMastery</span><p class="text-sm opacity-80 mt-2">Learn German with confidence.</p></div>
+    <div><h4 class="font-semibold">Quick Links</h4><ul class="text-sm opacity-80 space-y-1 mt-2"><li>Home</li><li>About</li><li>Courses</li><li>Contact</li><li>Terms</li><li>Privacy</li></ul></div>
+    <div><h4 class="font-semibold">Social</h4><div class="flex space-x-3 mt-2 text-2xl">🐦📸💼</div></div>
+    <div><h4 class="font-semibold">Contact</h4><p class="text-sm opacity-80">hello@germanmastery.com<br/>+49 123 456789</p></div>
+  </div>
+  <div class="text-center text-sm opacity-70 border-t border-white/20 pt-6 mt-6">&copy; 2026 German Mastery. All rights reserved.</div>
+</footer>
+
+<!-- ===== BACK TO TOP ===== -->
+<button id="backTop" class="fixed bottom-20 right-4 bg-primary text-white p-3 rounded-full shadow-lg hidden transition hover:bg-primary-dark">↑</button>
+<!-- Floating WhatsApp & Call -->
+<div class="fixed bottom-4 right-4 flex flex-col gap-2">
+  <a href="#" class="bg-green-500 p-3 rounded-full shadow-lg text-white text-2xl">📱</a>
+  <a href="#" class="bg-blue-500 p-3 rounded-full shadow-lg text-white text-2xl">📞</a>
+</div>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+  // Dark mode toggle
+  const toggle = document.getElementById('darkToggle');
+  toggle.addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+
+  // Popup controls
+  const popup = document.getElementById('popupOverlay');
+  const openTriggers = ['popupTrigger','heroPopupTrigger','ctaPopupTrigger'];
+  openTriggers.forEach(id => document.getElementById(id)?.addEventListener('click', () => popup.classList.remove('hidden')));
+  document.getElementById('popupClose').addEventListener('click', () => popup.classList.add('hidden'));
+  popup.addEventListener('click', (e) => { if (e.target === popup) popup.classList.add('hidden'); });
+
+  // Back to top
+  const backBtn = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) backBtn.classList.remove('hidden');
+    else backBtn.classList.add('hidden');
+  });
+  backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Web3Forms (simple handler)
+  document.querySelectorAll('form[action*="web3forms"]').forEach(form => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true; btn.textContent = 'Sending...';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        const data = await res.json();
+        if (data.success) window.location.href = '/thank-you';
+        else alert('Error, please try again.');
+      } catch (err) { alert('Network error.'); }
+      btn.disabled = false; btn.textContent = 'Book My Free Demo';
+    });
+  });
+</script>
+<!-- Note: In real project, replace YOUR_WEB3FORMS_ACCESS_KEY and add actual thank-you page, terms, privacy, 404 etc. -->
+<!-- This is a single-file demonstration; full project would have separate pages and components -->
+</body>
+</html>
